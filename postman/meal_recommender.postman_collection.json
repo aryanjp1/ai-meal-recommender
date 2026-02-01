@@ -1,0 +1,207 @@
+{
+  "info": {
+    "name": "AI Meal Recommender API",
+    "description": "API endpoints for personalized meal recommendations",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        },
+        "description": "Check if API is running"
+      }
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"john.doe@example.com\",\n  \"name\": \"John Doe\",\n  \"age\": 30,\n  \"gender\": \"male\",\n  \"height_cm\": 175.0,\n  \"weight_kg\": 75.0,\n  \"activity_level\": \"moderately_active\",\n  \"health_goal\": \"muscle_gain\",\n  \"dietary_preferences\": [\"vegetarian\"],\n  \"allergies\": [\"peanuts\"]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/",
+              "host": ["{{base_url}}"],
+              "path": ["users", ""]
+            },
+            "description": "Create a new user profile"
+          }
+        },
+        {
+          "name": "Get User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}"]
+            },
+            "description": "Get user profile by ID"
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"weight_kg\": 73.5,\n  \"health_goal\": \"weight_loss\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}"]
+            },
+            "description": "Update user profile (partial update)"
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}"]
+            },
+            "description": "Delete user profile"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Meals",
+      "item": [
+        {
+          "name": "List All Meals",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/meals/",
+              "host": ["{{base_url}}"],
+              "path": ["meals", ""]
+            },
+            "description": "Get all meals"
+          }
+        },
+        {
+          "name": "Filter Meals by Type",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/meals/?meal_type=breakfast&limit=10",
+              "host": ["{{base_url}}"],
+              "path": ["meals", ""],
+              "query": [
+                {
+                  "key": "meal_type",
+                  "value": "breakfast"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "Get meals filtered by type"
+          }
+        },
+        {
+          "name": "Get Meal by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/meals/1",
+              "host": ["{{base_url}}"],
+              "path": ["meals", "1"]
+            },
+            "description": "Get detailed meal information"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Recommendations",
+      "item": [
+        {
+          "name": "Get Daily Recommendation",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/recommendations/daily/{{user_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["recommendations", "daily", "{{user_id}}"]
+            },
+            "description": "Get AI-generated daily meal plan for user"
+          }
+        },
+        {
+          "name": "Get Weekly Recommendation",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/recommendations/weekly/{{user_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["recommendations", "weekly", "{{user_id}}"]
+            },
+            "description": "Get AI-generated weekly meal plan for user"
+          }
+        },
+        {
+          "name": "Get Meal Details",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/recommendations/meal-details/1",
+              "host": ["{{base_url}}"],
+              "path": ["recommendations", "meal-details", "1"]
+            },
+            "description": "Get detailed information about a specific meal"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000",
+      "type": "string"
+    },
+    {
+      "key": "user_id",
+      "value": "1",
+      "type": "string"
+    }
+  ]
+}
