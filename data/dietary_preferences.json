@@ -1,0 +1,34 @@
+[
+  {
+    "name": "vegetarian",
+    "description": "No meat, fish, or poultry"
+  },
+  {
+    "name": "vegan",
+    "description": "No animal products"
+  },
+  {
+    "name": "keto",
+    "description": "Low-carb, high-fat diet"
+  },
+  {
+    "name": "paleo",
+    "description": "Whole foods, no processed foods"
+  },
+  {
+    "name": "gluten-free",
+    "description": "No wheat, barley, or rye"
+  },
+  {
+    "name": "dairy-free",
+    "description": "No milk or dairy products"
+  },
+  {
+    "name": "halal",
+    "description": "Islamic dietary laws"
+  },
+  {
+    "name": "pescatarian",
+    "description": "Vegetarian plus fish/seafood"
+  }
+]

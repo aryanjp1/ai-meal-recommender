@@ -1,0 +1,38 @@
+[
+  {
+    "name": "peanuts",
+    "description": "Peanut allergy"
+  },
+  {
+    "name": "tree_nuts",
+    "description": "Tree nuts (almonds, walnuts, cashews, etc.)"
+  },
+  {
+    "name": "dairy",
+    "description": "Milk and dairy products"
+  },
+  {
+    "name": "eggs",
+    "description": "Eggs and egg products"
+  },
+  {
+    "name": "soy",
+    "description": "Soy and soy products"
+  },
+  {
+    "name": "wheat",
+    "description": "Wheat and wheat gluten"
+  },
+  {
+    "name": "shellfish",
+    "description": "Shrimp, crab, lobster, etc."
+  },
+  {
+    "name": "fish",
+    "description": "Fish and fish products"
+  },
+  {
+    "name": "sesame",
+    "description": "Sesame seeds and sesame oil"
+  }
+]
