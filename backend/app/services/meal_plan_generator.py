@@ -171,7 +171,6 @@ class MealPlanGenerator:
             if scored:
                 best_meal, score = scored[0]
                 selected_meals[slot_name] = {
-                    'meal': best_meal,
                     'meal_id': best_meal.id,
                     'meal_name': best_meal.name,
                     'meal_type': best_meal.meal_type.value,

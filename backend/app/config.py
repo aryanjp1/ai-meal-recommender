@@ -41,11 +41,12 @@ class Settings(BaseSettings):
     @property
     def database_url(self) -> str:
         """
-        Construct MySQL connection URL.
+        Construct database connection URL.
 
-        Format: mysql+pymysql://user:password@host:port/database
+        Using SQLite for easier setup and demo.
+        Format: sqlite:///path/to/database.db
         """
-        return f"mysql+pymysql://{self.DB_USER}:{self.DB_PASSWORD}@{self.DB_HOST}:{self.DB_PORT}/{self.DB_NAME}"
+        return "sqlite:///./meal_recommender.db"
 
 
 # Singleton instance

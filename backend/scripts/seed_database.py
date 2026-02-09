@@ -34,7 +34,9 @@ def seed_allergies(db):
     """Seed allergies table."""
     print("\nSeeding allergies...")
 
-    with open('../../data/allergies.json', 'r') as f:
+    import os
+    data_path = os.path.join(os.path.dirname(__file__), '../../data/allergies.json')
+    with open(data_path, 'r') as f:
         allergies_data = json.load(f)
 
     for allergy_data in allergies_data:
@@ -49,7 +51,9 @@ def seed_dietary_preferences(db):
     """Seed dietary preferences table."""
     print("\nSeeding dietary preferences...")
 
-    with open('../../data/dietary_preferences.json', 'r') as f:
+    import os
+    data_path = os.path.join(os.path.dirname(__file__), '../../data/dietary_preferences.json')
+    with open(data_path, 'r') as f:
         prefs_data = json.load(f)
 
     for pref_data in prefs_data:

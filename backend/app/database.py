@@ -15,9 +15,10 @@ from .config import settings
 # Create database engine
 # pool_pre_ping: verify connections are alive before using (real production concern)
 # echo: log SQL queries in debug mode (helpful for development)
+# connect_args for SQLite: check_same_thread=False allows FastAPI to work properly
 engine = create_engine(
     settings.database_url,
-    pool_pre_ping=True,
+    connect_args={"check_same_thread": False},
     echo=settings.DEBUG
 )
 
